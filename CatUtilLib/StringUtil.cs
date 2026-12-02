@@ -33,5 +33,16 @@ namespace CatUtilLib
         {
             return $"STRINGS.ITEMS.{id.ToUpper()}.DESC";
         }
+
+        public static string IndentPre(int num) => $"<indent={num}em>";
+        public static string IndentPst() => "</indent>";
+        public static string LeftAlignPre() => "<align=left>";
+        public static string LeftAlign(string s) => $"{LeftAlignPre()}{s}{AlignPst()}";
+        public static string RightAlignPre() => "<align=right>";
+        public static string RightAlign(string s) => $"{RightAlignPre()}{s}{AlignPst()}";
+        public static string CenterAlignPre() => "<align=center>";
+        public static string CenterAlign(string s) => $"{CenterAlignPre()}{s}{AlignPst()}";
+        public static string AlignPst() => "</align>";
+        public static string ElementIcon(SimHashes simHash) => $"<sprite=\"ElementIcons\" name=\"{simHash.ToString()}\">";
     }
 }
