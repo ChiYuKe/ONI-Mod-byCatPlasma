@@ -21,7 +21,13 @@
     </Target>
     
     <Target Name="ILRepack" DependsOnTargets="PreBuildSetup">
-        <Exec Command="&quot;$(ILRepack)&quot; /lib:&quot;$(SolutionDir)Libs&quot; /out:&quot;$(SolutionDir)$(TargetName)\Release\$(TargetName)Repacked.dll&quot; &quot;$(TargetDir)$(TargetName).dll&quot; &quot;$(TargetDir)CatUtilLib.dll&quot;" />
+<!--        <Exec Command="&quot;$(ILRepack)&quot; /lib:&quot;$(SolutionDir)Libs&quot; /out:&quot;$(SolutionDir)$(TargetName)\Release\$(TargetName)Repacked.dll&quot; &quot;$(TargetDir)$(TargetName).dll&quot; &quot;$(TargetDir)CatUtilLib.dll&quot;" />-->
+        
+        <ILRepack
+                LibraryPath="$(SolutionDir)Libs"
+                OutputFile="$(SolutionDir)$(TargetName)\Release\$(TargetName)Repacked.dll"
+                InputAssemblies="@(InputAssemblies)"
+        />
     </Target>
     
     <Target Name="UdateVersion" AfterTargets="Build" DependsOnTargets="ILRepack" Condition="'$(IsLib)' == 'false'">

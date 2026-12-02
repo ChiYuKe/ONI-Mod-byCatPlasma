@@ -6,4 +6,12 @@
         <IsLib>false</IsLib>
         <Yq>$(USERPROFILE)\yq.exe</Yq>
     </PropertyGroup>
+    
+    <ItemGroup>
+        <InputAssemblies Include="$(TargetDir)$(TargetName).dll"/>
+        <InputAssemblies Include="$(TargetDir)CatUtilLib.dll"/>
+        <InputAssemblies
+                Include="$(TargetDir)PLib.dll"
+                Condition="'$(HasConfig)' == 'true'" />
+    </ItemGroup>
 </Project>
