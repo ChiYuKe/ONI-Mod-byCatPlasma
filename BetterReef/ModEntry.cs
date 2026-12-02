@@ -1,42 +1,42 @@
-﻿using System.Collections.Generic;
+﻿extern alias PLib;
+
+using System.Collections.Generic;
 using CatUtilLib;
 using HarmonyLib;
 using KMod;
+using PLib::PeterHan.PLib.Core;
+using PLib::PeterHan.PLib.Options;
 using UnityEngine;
 
-namespace BetterReef
+namespace BetterReef;
+
+public class ModEntry: UserMod2
 {
-    public class ModEntry: UserMod2
+    public override void OnLoad(Harmony harmony)
     {
-        public override void OnLoad(Harmony harmony)
-        {
-            base.OnLoad(harmony);
+        harmony.PatchAllUncategorized();
             
-            LogUtil.Info("Loaded");
-        }
-
-        public override void OnAllModsLoaded(Harmony harmony, IReadOnlyList<Mod> mods)
-        {
-            LogUtil.Info("All Mods Loaded, Start Compatibility Process");
-            if (CatUtils.IsModLoaded("MapOverlay"))
-            {
-                var type = AccessTools.TypeByName("MapOverlay.MapOverlay");
-                if (type == null) return;
-                
-                var method = AccessTools.Method(type, "UpdateMapEntry", new []{typeof(GameObject), typeof(object)});
-                if (method == null) return;
-
-                harmony.Patch(
-                    method,
-                    new HarmonyMethod(
-                        typeof(Patches.CompatibilityPatches), 
-                        nameof(Patches.CompatibilityPatches.MapOverlayCompatibility)));
-                
-                LogUtil.Info("MapOverlay Compatibility Patched");
-            }
-            LogUtil.Info("Compatibility Process Finished");
-        }
-
-        public static readonly bool IsDebug = true;
+        PUtil.InitLibrary();
+        new POptions().RegisterOptions(this, typeof(Config));
+            
+        LogUtil.Info($"{Name} Loaded");
     }
+
+    public override void OnAllModsLoaded(Harmony harmony, IReadOnlyList<Mod> mods)
+    {
+        LogUtil.Info("All Mods Loaded, Start Compatibility Process");
+        if (CatUtils.IsModLoaded("MapOverlay"))
+        {
+            LogUtil.Info("Detected MapOverlay, Starting Compatibility Process...");
+                
+            harmony.PatchCategory("MapOverlay Compatibility");
+                
+            LogUtil.Info("MapOverlay Compatibility Patched");
+        }
+        LogUtil.Info("Compatibility Process Finished");
+    }
+
+    public static readonly bool IsDebug = true;
+    public static readonly bool isAIOLoaded = CatUtils.IsModLoaded("RonivansLegacy_ChemicalProcessing");
+    public static readonly string Name = "Randomize Aqua Geyser";
 }
