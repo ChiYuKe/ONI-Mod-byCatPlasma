@@ -1,5 +1,8 @@
-﻿using System;
+﻿#region
+
 using System.Collections.Generic;
+
+#endregion
 
 namespace CatUtilLib
 {
@@ -11,11 +14,17 @@ namespace CatUtilLib
             Strings.Add($"STRINGS.ITEMS.FOOD.{id.ToUpperInvariant()}.DESC", desc);
         }
 
-        public static void RegisterFoodRecipeDescription(string id, Dictionary<string, string> recipeDescription)
+        public static void RegisterFoodRecipeDescription(
+            string id,
+            Dictionary<string, string> recipeDescription
+        )
         {
             foreach (string key in recipeDescription.Keys)
             {
-                Strings.Add($"STRINGS.ITEMS.FOOD.{id.ToUpperInvariant()}.{key.ToUpperInvariant()}.RECIPEDESC",  recipeDescription[key]);
+                Strings.Add(
+                    $"STRINGS.ITEMS.FOOD.{id.ToUpperInvariant()}.{key.ToUpperInvariant()}.RECIPEDESC",
+                    recipeDescription[key]
+                );
             }
         }
 
@@ -35,14 +44,24 @@ namespace CatUtilLib
         }
 
         public static string IndentPre(int num) => $"<indent={num}em>";
+
         public static string IndentPst() => "</indent>";
+
         public static string LeftAlignPre() => "<align=left>";
+
         public static string LeftAlign(string s) => $"{LeftAlignPre()}{s}{AlignPst()}";
+
         public static string RightAlignPre() => "<align=right>";
+
         public static string RightAlign(string s) => $"{RightAlignPre()}{s}{AlignPst()}";
+
         public static string CenterAlignPre() => "<align=center>";
+
         public static string CenterAlign(string s) => $"{CenterAlignPre()}{s}{AlignPst()}";
+
         public static string AlignPst() => "</align>";
-        public static string ElementIcon(SimHashes simHash) => $"<sprite=\"ElementIcons\" name=\"{simHash.ToString()}\">";
+
+        public static string ElementIcon(SimHashes simHash) =>
+            $"<sprite=\"ElementIcons\" name=\"{simHash.ToString()}\">";
     }
 }

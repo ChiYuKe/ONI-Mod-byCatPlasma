@@ -1,6 +1,10 @@
-﻿using System;
+﻿#region
+
+using System;
 using System.Reflection;
 using HarmonyLib;
+
+#endregion
 
 namespace CatUtilLib;
 
@@ -13,7 +17,8 @@ public class Patches
     {
         foreach (Type type in Assembly.GetExecutingAssembly().GetTypes())
         {
-            if (type.Name != "STRINGS") continue;
+            if (type.Name != "STRINGS")
+                continue;
             LocalizationUtil.RegisterLocalization(type);
         }
     }

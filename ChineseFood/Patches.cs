@@ -1,10 +1,4 @@
-﻿using HarmonyLib;
-using System.IO;
-using System.Reflection;
-using CatUtilLib;
-using static Localization;
-
-namespace Chinese_Food
+﻿namespace Chinese_Food
 {
     public class Patches
     {

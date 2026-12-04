@@ -1,5 +1,9 @@
-﻿using TMPro;
+﻿#region
+
+using TMPro;
 using UnityEngine;
+
+#endregion
 
 namespace CatUtilLib;
 
@@ -19,7 +23,7 @@ public static class AnimUtils
             this.sprite = sprite;
             return this;
         }
-        
+
         public CatTMPSpriteBuilder SetId(TMP_SpriteAsset targetSpriteAsset)
         {
             id = targetSpriteAsset.spriteInfoList.Count;

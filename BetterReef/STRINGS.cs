@@ -1,6 +1,4 @@
-﻿using System.Text;
-
-namespace BetterReef;
+﻿namespace BetterReef;
 
 public static class STRINGS
 {
@@ -221,11 +219,12 @@ public static class STRINGS
         {
             public static class REEF_GENERATOR
             {
+                public static LocString TITLE = "涡轮部件";
                 public static LocString HUB = "转子";
                 public static LocString BLADE = "扇叶";
                 public static LocString CASING = "外壳";
 
-                public static LocString EFFECT_PREVIEW = "效果预览";
+                public static LocString EFFECT_TITLE = "效果预览";
             }
         }
     }

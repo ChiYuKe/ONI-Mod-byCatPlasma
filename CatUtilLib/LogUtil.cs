@@ -1,6 +1,10 @@
-﻿using System;
+﻿#region
+
+using System;
 using System.Reflection;
 using System.Threading;
+
+#endregion
 
 namespace CatUtilLib
 {
@@ -13,17 +17,20 @@ namespace CatUtilLib
 
         public static void Info(params ReadOnlySpan<string> msg)
         {
-            foreach (string m in msg) Info(m);
+            foreach (string m in msg)
+                Info(m);
         }
 
         public static void Debug(string msg)
         {
-            if (CatUtils.isDebug) Console.WriteLine($"{CurrentTIme()} [DEBUG] [{ModName}]: {msg}");
+            if (CatUtils.isDebug)
+                Console.WriteLine($"{CurrentTIme()} [DEBUG] [{ModName}]: {msg}");
         }
 
         public static void Debug(params ReadOnlySpan<string> msg)
         {
-            foreach (string m in msg) Debug(m);
+            foreach (string m in msg)
+                Debug(m);
         }
 
         public static void Warn(string msg)
@@ -33,7 +40,8 @@ namespace CatUtilLib
 
         public static void Warn(params ReadOnlySpan<string> msg)
         {
-            foreach (string m in msg) Warn(m);
+            foreach (string m in msg)
+                Warn(m);
         }
 
         public static void Error(string msg)
@@ -43,29 +51,35 @@ namespace CatUtilLib
 
         public static void Error(params ReadOnlySpan<string> msg)
         {
-            foreach (string m in msg) Error(m);
+            foreach (string m in msg)
+                Error(m);
         }
 
         private static string CurrentTIme()
         {
-            return
-                $"[{TimeZoneInfo.ConvertTimeToUtc(System.DateTime.Now):HH:mm:ss.fff}] [{Thread.CurrentThread.ManagedThreadId}]";
+            return $"[{TimeZoneInfo.ConvertTimeToUtc(System.DateTime.Now):HH:mm:ss.fff}] [{Thread.CurrentThread.ManagedThreadId}]";
         }
 
         public static void LogWorldTraits(int worldId)
         {
             WorldContainer world = ClusterManager.Instance.GetWorld(worldId);
-            if (world == null) return;
-            foreach (string id in world.WorldTraitIds) LogUtil.Debug($"WorldTraitId: {id}");
+            if (world == null)
+                return;
+            foreach (string id in world.WorldTraitIds)
+                Debug($"WorldTraitId: {id}");
         }
 
         public static void LogBiomeTraits(int worldId)
         {
             WorldContainer world = ClusterManager.Instance.GetWorld(worldId);
-            if (world == null) return;
-            foreach (string id in world.Biomes) LogUtil.Debug($"BiomeId: {id}");
+            if (world == null)
+                return;
+            foreach (string id in world.Biomes)
+                Debug($"BiomeId: {id}");
         }
 
-        private static readonly string ModName = Assembly.GetExecutingAssembly().GetName().Name[..^8];
+        private static readonly string ModName = Assembly.GetExecutingAssembly().GetName().Name[
+            ..^8
+        ];
     }
 }

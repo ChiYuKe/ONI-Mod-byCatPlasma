@@ -1,17 +1,16 @@
 ﻿<Project>
-    <PropertyGroup>
-        <DevModDir>$(USERPROFILE)\Documents\Klei\OxygenNotIncluded\mods\Dev</DevModDir>
-<!--        <ModReleaseDir>$(SolutionDir)$(TargetName)\Release</ModReleaseDir>-->
-        <Today>$([System.DateTime]::Now.ToString(`yyyy.MM.dd`))</Today>
-        <IsLib>false</IsLib>
-        <Yq>$(USERPROFILE)\yq.exe</Yq>
-    </PropertyGroup>
-    
-    <ItemGroup>
-        <InputAssemblies Include="$(TargetDir)$(TargetName).dll"/>
-        <InputAssemblies Include="$(TargetDir)CatUtilLib.dll"/>
-        <InputAssemblies
-                Include="$(TargetDir)PLib.dll"
-                Condition="'$(HasConfig)' == 'true'" />
-    </ItemGroup>
+  <PropertyGroup>
+    <DevModDir>$(USERPROFILE)\Documents\Klei\OxygenNotIncluded\mods\Dev</DevModDir>
+    <!--        <ModReleaseDir>$(SolutionDir)$(TargetName)\Release</ModReleaseDir>-->
+    <Today>$([System.DateTime]::Now.ToString(`yyyy.MM.dd`))</Today>
+    <IsLib>false</IsLib>
+    <Yq>$(USERPROFILE)\yq.exe</Yq>
+    <CSharpier_Check>false</CSharpier_Check>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InputAssemblies Include="$(TargetDir)$(TargetName).dll" />
+    <InputAssemblies Include="$(TargetDir)CatUtilLib.dll" />
+    <InputAssemblies Include="$(TargetDir)PLib.dll" Condition="'$(HasConfig)' == 'true'" />
+  </ItemGroup>
 </Project>

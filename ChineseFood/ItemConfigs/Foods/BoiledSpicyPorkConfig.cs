@@ -1,19 +1,20 @@
-﻿using System.Collections.Generic;
+﻿#region
+
+using System.Collections.Generic;
 using CatUtilLib;
 using HarmonyLib;
-using STRINGS;
-using TUNING;
 using UnityEngine;
-using PeterHan.PLib;
+
+#endregion
 
 namespace Chinese_Food.ItemConfigs.Foods
 {
-    public class BoiledSpicyPorkConfig: IEntityConfig
+    public class BoiledSpicyPorkConfig : IEntityConfig
     {
         public static string ID = "BoiledSpicyPork";
         public static ComplexRecipe CookingStationRecipe;
 
-        private GameObject entityTemplate = EntityTemplates.CreateLooseEntity(
+        private readonly GameObject entityTemplate = EntityTemplates.CreateLooseEntity(
             ID,
             STRINGS.FOOD.BOILSPICEPORK.NAME,
             STRINGS.FOOD.BOILSPICEPORK.DESC,
@@ -28,8 +29,8 @@ namespace Chinese_Food.ItemConfigs.Foods
             true,
             23
         );
-        
-        private EdiblesManager.FoodInfo foodInfo = new EdiblesManager.FoodInfo(
+
+        private readonly EdiblesManager.FoodInfo foodInfo = new EdiblesManager.FoodInfo(
             ID,
             800000f,
             3,
@@ -37,65 +38,70 @@ namespace Chinese_Food.ItemConfigs.Foods
             277.15f,
             4800f,
             true
-        ).AddEffects(new List<string>{"HotStuff", "WarmTouchFood"});
-        
+        ).AddEffects(new List<string> { "HotStuff", "WarmTouchFood" });
+
         public GameObject CreatePrefab()
         {
             return EntityTemplates.ExtendEntityToFood(entityTemplate, foodInfo);
         }
 
-        public void OnPrefabInit(GameObject inst)
-        {
-        }
+        public void OnPrefabInit(GameObject inst) { }
 
-        public void OnSpawn(GameObject inst)
-        {
-        }
-        
+        public void OnSpawn(GameObject inst) { }
+
         [HarmonyPatch(typeof(CookingStationConfig), "ConfigureRecipes")]
         public static class AddRecipe
         {
-            private static readonly ComplexRecipe.RecipeElement[] Input = {
+            private static readonly ComplexRecipe.RecipeElement[] Input =
+            {
                 new ComplexRecipe.RecipeElement("Meat", 2f),
                 new ComplexRecipe.RecipeElement("SpiceNut", 0.5f),
-                new ComplexRecipe.RecipeElement("Water", 7.5f)
+                new ComplexRecipe.RecipeElement("Water", 7.5f),
             };
 
-            private static readonly ComplexRecipe.RecipeElement[] Output = {
-                new ComplexRecipe.RecipeElement(ID, 5f,
-                    ComplexRecipe.RecipeElement.TemperatureOperation.Heated)
+            private static readonly ComplexRecipe.RecipeElement[] Output =
+            {
+                new ComplexRecipe.RecipeElement(
+                    ID,
+                    5f,
+                    ComplexRecipe.RecipeElement.TemperatureOperation.Heated
+                ),
             };
-            
+
             public static void Postfix()
             {
                 CookingStationRecipe = new ComplexRecipe(
-                    ComplexRecipeManager.MakeRecipeID(
-                        "CookingStation",
-                        Input,
-                        Output
-                    ),
+                    ComplexRecipeManager.MakeRecipeID("CookingStation", Input, Output),
                     Input,
-                    Output)
+                    Output
+                )
                 {
                     time = 100f,
                     description = STRINGS.FOOD.BOILSPICEPORK.COOKSTATIONRECIPEDESC,
                     nameDisplay = ComplexRecipe.RecipeNameDisplay.Result,
-                    fabricators = new List<Tag>
-                    {
-                        "CookingStation"
-                    },
-                    sortOrder = 23
+                    fabricators = new List<Tag> { "CookingStation" },
+                    sortOrder = 23,
                 };
             }
         }
-        
+
         [HarmonyPatch(typeof(Db), "Initialize")]
         public static class Locale
         {
             public static void Prefix()
             {
-                StringUtil.RegisterFoodStrings(ID, STRINGS.FOOD.BOILSPICEPORK.NAME,  STRINGS.FOOD.BOILSPICEPORK.DESC);
-                StringUtil.RegisterFoodRecipeDescription(ID, new Dictionary<string, string>{["CookingStation"]=STRINGS.FOOD.BOILSPICEPORK.COOKSTATIONRECIPEDESC});
+                StringUtil.RegisterFoodStrings(
+                    ID,
+                    STRINGS.FOOD.BOILSPICEPORK.NAME,
+                    STRINGS.FOOD.BOILSPICEPORK.DESC
+                );
+                StringUtil.RegisterFoodRecipeDescription(
+                    ID,
+                    new Dictionary<string, string>
+                    {
+                        ["CookingStation"] = STRINGS.FOOD.BOILSPICEPORK.COOKSTATIONRECIPEDESC,
+                    }
+                );
             }
         }
     }

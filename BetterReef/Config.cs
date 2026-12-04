@@ -1,7 +1,10 @@
-﻿extern alias PLib;
+﻿#region
 
+extern alias PLib;
 using Newtonsoft.Json;
 using PLib::PeterHan.PLib.Options;
+
+#endregion
 
 namespace BetterReef;
 

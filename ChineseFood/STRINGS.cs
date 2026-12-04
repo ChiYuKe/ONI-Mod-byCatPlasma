@@ -1,5 +1,9 @@
-﻿using Chinese_Food.ItemConfigs.Foods;
+﻿#region
+
+using Chinese_Food.ItemConfigs.Foods;
 using static STRINGS.UI;
+
+#endregion
 
 namespace Chinese_Food
 {
@@ -11,7 +15,8 @@ namespace Chinese_Food
             {
                 public static LocString NAME = FormatAsLink("糖醋排骨", SweetAndSourRibsConfig.ID);
                 public static LocString DESC = "复制人会得糖尿病吗？";
-                public static LocString COOKSTATIONRECIEDESC = "希望复制人永远都不用清理做过这道菜的烤架";
+                public static LocString COOKSTATIONRECIEDESC =
+                    "希望复制人永远都不用清理做过这道菜的烤架";
             }
 
             public class BOILSPICEPORK
